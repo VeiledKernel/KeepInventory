@@ -1,9 +1,11 @@
 name: KeepInventory
-author: Dvaelin
 main: Dvaelin\KeepInventory\KeepInventory
-version: 1.0.0
-api: 3.15.0
+version: 2.0.0
+api: 5.0.0
+author: Dvaelin
+description: Keeps the inventory of players with the required permission after death.
 
 permissions:
   keepinventory.true:
+    description: Keeps the player's inventory after death.
     default: op

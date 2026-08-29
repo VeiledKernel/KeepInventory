@@ -2,51 +2,38 @@
 
 declare(strict_types=1);
 
-/**
- * 
+/*
+ * KeepInventory
+ * Copyright (C) Dvaelin
+ *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * @author Dvaelin
- * @link github.com/Dvaelin
- * @copyright
- * @license GNU General Public License v3.0
- *
  */
- 
+
 namespace Dvaelin\KeepInventory;
 
-use pocketmine\Player;
-use pocketmine\Server;
-use pocketmine\plugin\PluginBase;
-
-//Events
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerDeathEvent;
+use pocketmine\plugin\PluginBase;
+use pocketmine\utils\TextFormat;
 
+final class KeepInventory extends PluginBase implements Listener{
+	private const PERMISSION_KEEP_INVENTORY = "keepinventory.true";
 
-class KeepInventory extends PluginBase implements Listener {
+	protected function onEnable() : void{
+		$this->getServer()->getPluginManager()->registerEvents($this, $this);
+	}
 
-  public function onEnable(){
-    $this->getServer()->getPluginManager()->registerEvents($this, $this);
-    }
+	public function onPlayerDeath(PlayerDeathEvent $event) : void{
+		$player = $event->getPlayer();
+		$keepInventory = $player->hasPermission(self::PERMISSION_KEEP_INVENTORY);
 
-    public function onDeath(PlayerDeathEvent $event){
-      $player = $event->getPlayer();
-
-      if($player->hasPermission("keepinventory.true")){
-        $event->setKeepInventory(true);
-        $player->sendMessage("§l§7> §r§aYour inventory has been kept.");
-      }else{
-        $event->setKeepInventory(false);
-        $player->sendMessage("§l§7> §r§cYour inventory has been lost.");
-      }
-    }
+		$event->setKeepInventory($keepInventory);
+		$player->sendMessage($keepInventory
+			? TextFormat::BOLD . TextFormat::GRAY . "> " . TextFormat::RESET . TextFormat::GREEN . "Your inventory has been kept."
+			: TextFormat::BOLD . TextFormat::GRAY . "> " . TextFormat::RESET . TextFormat::RED . "Your inventory has been lost."
+		);
+	}
 }

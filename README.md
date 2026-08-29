@@ -1,33 +1,30 @@
-## KeepInventory
-[![](https://poggit.pmmp.io/shield.state/KeepInventoryPE)](https://poggit.pmmp.io/p/KeepInventoryPE)
+# KeepInventory
 
-PMMP | KeepInventory
+A lightweight PocketMine-MP 5 plugin that keeps a player's inventory after death when the player has the required permission.
 
-## Info
-Permission:
-- **Default** : OP
-- **Permissions** : keepinventory.true
+## Requirements
 
----
+- PocketMine-MP 5.x
+- PHP 8.1 or newer, as required by PocketMine-MP 5
 
-![icon large](https://i.ibb.co/JFrzWNd/icon.png)
+## Installation
 
----
+1. Download the plugin PHAR from Poggit.
+2. Place it in the server's `plugins` directory.
+3. Restart the server.
 
-## Features:
-- Custom Message (Not Configurable)
-- Have Permission
-- Lightweight 😂
+## Permission
 
-## Info:
-- Please don't change the plugin author dude
-- Respect me for my first plugin
-- I'm just a normal college student (s1)
-- You can contribute to this plugin :)
-- I'm poor donate me please 🥺 https://www.paypal.me/FelixLim655
+| Permission | Default | Description |
+| --- | --- | --- |
+| `keepinventory.true` | Operator | Keeps the player's inventory after death. |
 
----
+Players without the permission lose their inventory normally. The plugin does not change experience-point loss.
 
-[![](https://poggit.pmmp.io/shield.dl/KeepInventoryPE)](https://poggit.pmmp.io/p/KeepInventoryPE)
+## Building
 
----
+Poggit-CI is configured to build the plugin from the `main` branch.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 or later. See `LICENSE` for details.
